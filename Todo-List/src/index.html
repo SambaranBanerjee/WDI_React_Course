@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Todo List</title>
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/prop-types/prop-types.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const appTitle = "Todo-List";
+
+    function ActionButton({ label, onClick, color }) {
+      return (
+        <button
+          onClick={onClick}
+          style={{
+            margin: "10px",
+            padding: "20px",
+            backgroundColor: color,
+            color: "white",
+            border: "none",
+            cursor: "pointer",
+          }}
+        >
+          {label}
+        </button>
+      );
+    }
+
+    ActionButton.propTypes = {
+      label: PropTypes.string.isRequired,
+      onClick: PropTypes.func.isRequired,
+      color: PropTypes.string.isRequired,
+    };
+
+    function TaskList({ items }) {
+      if (items.length === 0) {
+        return <p>No such history found.</p>;
+      }
+      return (
+        <ul style={{ textAlign: "left", margin: "20px auto", width: "200px" }}>
+          {items.map((entry, index) => (
+            <li key={index}>{entry}</li>
+          ))}
+        </ul>
+      );
+    }
+
+    TaskList.propTypes = {
+      items: PropTypes.array.isRequired,
+    };
+
+    function App() {
+      const [task, setTask] = React.useState([]);
+      const [showTask] = React.useState(true);
+
+      const addTask = (newTask) => setTask([...task, newTask]);
+      const removeTask = (taskToRemove) =>
+        setTask(task.filter((t) => t !== taskToRemove));
+      const reset = () => setTask([]);
+
+      return (
+        <div style={{ textAlign: "center", marginTop: "50px" }}>
+          <h1>{appTitle}</h1>
+          <h2>{task.length}</h2>
+          <div>
+            <ActionButton
+              label="Add Task"
+              onClick={() => addTask(`Task ${task.length + 1}`)}
+              color="green"
+            />
+            <ActionButton
+              label="Remove Task"
+              onClick={() => removeTask(`Task ${task.length}`)}
+              color="red"
+            />
+            <ActionButton label="Reset" onClick={reset} color="blue" />
+          </div>
+          {showTask && <TaskList items={task} />}
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById("root"));
+  </script>
+</body>
+</html>
